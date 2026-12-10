@@ -1,14 +1,18 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Compass, HelpCircle, Play, Settings, Sparkles } from 'lucide-react';
+import { Compass, HelpCircle, Play, RotateCcw, Settings, Sparkles } from 'lucide-react';
 import { audioManager } from '../../systems/AudioManager';
 
 export default function MainMenu({
   hasSavedProgress,
   onStartNew,
   onContinue,
+  onResetProgress,
   onHowToPlay,
   onSettings,
 }) {
+  const [confirmReset, setConfirmReset] = useState(false);
+
   return (
     <div className="fixed inset-0 z-30 flex items-center justify-center p-4 sm:p-6 pointer-events-none">
       {/* Subtle top-to-bottom vignette to ensure text legibility over live 3D meadow */}
@@ -99,6 +103,47 @@ export default function MainMenu({
               <span>SETTINGS</span>
             </button>
           </div>
+
+          {hasSavedProgress && !confirmReset && (
+            <button
+              type="button"
+              onClick={() => {
+                audioManager.playClick();
+                setConfirmReset(true);
+              }}
+              className="mt-1 py-2 px-4 rounded-full text-xs font-semibold text-[#9E566E] hover:bg-[#ECAFC3]/20 flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>RESET PROGRESS</span>
+            </button>
+          )}
+
+          {hasSavedProgress && confirmReset && (
+            <div className="mt-1 p-3 rounded-2xl bg-[#FFEAF0] border border-[#ECAFC3] space-y-2">
+              <p className="text-xs font-semibold text-[#6E3448]">
+                Reset all missions &amp; collectibles?
+              </p>
+              <div className="flex gap-2 justify-center">
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(false)}
+                  className="px-4 py-1.5 rounded-full bg-white text-xs font-medium cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirmReset(false);
+                    onResetProgress();
+                  }}
+                  className="px-4 py-1.5 rounded-full bg-[#C76D8A] text-white text-xs font-semibold cursor-pointer"
+                >
+                  Yes, Reset
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </motion.div>
     </div>

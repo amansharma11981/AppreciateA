@@ -1,4 +1,4 @@
-import { Backpack, BookOpen, Pause, Sparkles } from 'lucide-react';
+import { Backpack, BookOpen, Pause, RotateCcw, Sparkles } from 'lucide-react';
 import { AREAS, MISSIONS } from '../../data/missions';
 import { getInventorySummary } from '../../systems/CollectibleManager';
 import MissionPanel from './MissionPanel';
@@ -16,6 +16,7 @@ export default function GameHUD({
   onInteract,
   onOpenJournal,
   onOpenInventory,
+  onOpenReset,
   onOpenPause,
   onJoystickChange,
 }) {
@@ -64,6 +65,15 @@ export default function GameHUD({
             <div className="px-3 py-1.5 rounded-full bg-[#F8FCFF]/85 backdrop-blur-md border border-white/85 text-xs font-semibold text-[#172747] shadow-sm">
               ✨ {inv.collectedCount}/{inv.totalCount}
             </div>
+            <button
+              type="button"
+              onClick={onOpenReset}
+              title="Reset position or progress"
+              className="p-2 rounded-full bg-[#F8FCFF]/88 hover:bg-white border border-white text-[#172747] shadow-sm cursor-pointer"
+              aria-label="Reset game or position"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
             <button
               type="button"
               onClick={onOpenPause}

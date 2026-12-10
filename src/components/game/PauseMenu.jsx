@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { HelpCircle, Home, Play, RotateCcw, Settings, Trash2, X } from 'lucide-react';
 
 export default function PauseMenu({
-  mode, // 'pause' | 'settings' | 'howToPlay'
+  mode, // 'pause' | 'settings' | 'howToPlay' | 'reset'
   isInGame,
   settings,
   onUpdateSettings,
@@ -12,7 +12,7 @@ export default function PauseMenu({
   onReturnToMenu,
   onResetProgress,
 }) {
-  const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(mode === 'reset');
 
   return (
     <motion.div
@@ -40,6 +40,11 @@ export default function PauseMenu({
               <>
                 <Settings className="w-5 h-5 text-[#C76D8A]" />
                 <span>Settings</span>
+              </>
+            ) : mode === 'reset' ? (
+              <>
+                <RotateCcw className="w-5 h-5 text-[#C76D8A]" />
+                <span>Reset Options</span>
               </>
             ) : (
               <span>Game Paused</span>

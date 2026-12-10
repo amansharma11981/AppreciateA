@@ -221,6 +221,7 @@ export default function App() {
             hasSavedProgress={hasSavedProgress}
             onStartNew={handleStartNew}
             onContinue={continueAdventure}
+            onResetProgress={resetProgress}
             onHowToPlay={() => setActiveOverlay('howToPlay')}
             onSettings={() => setActiveOverlay('settings')}
           />
@@ -238,6 +239,7 @@ export default function App() {
             onInteract={handleInteract}
             onOpenJournal={() => setActiveOverlay('journal')}
             onOpenInventory={() => setActiveOverlay('inventory')}
+            onOpenReset={() => setActiveOverlay('reset')}
             onOpenPause={() => setActiveOverlay('pause')}
             onJoystickChange={(vec) => {
               joystickRef.current = vec;
@@ -272,7 +274,8 @@ export default function App() {
 
           {(activeOverlay === 'pause' ||
             activeOverlay === 'settings' ||
-            activeOverlay === 'howToPlay') && (
+            activeOverlay === 'howToPlay' ||
+            activeOverlay === 'reset') && (
             <PauseMenu
               mode={activeOverlay}
               isInGame={screen === 'playing'}
