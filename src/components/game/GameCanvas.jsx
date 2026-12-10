@@ -303,28 +303,38 @@ export default function GameCanvas({
     const reduced = prefersReducedMotion();
     const dprCap = quality === 'low' ? 1 : quality === 'medium' ? 1.5 : 2;
 
+    const width = container.clientWidth || window.innerWidth || 800;
+    const height = container.clientHeight || window.innerHeight || 600;
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       54,
-      container.clientWidth / container.clientHeight,
+      width / height,
       0.1,
       160
     );
     cameraObjRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: quality !== 'low',
-      powerPreference: 'high-performance',
-    });
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    if (quality !== 'low') {
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: quality !== 'low',
+        powerPreference: 'high-performance',
+      });
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+      renderer.setSize(width, height);
+      if (quality !== 'low') {
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      }
+      container.appendChild(renderer.domElement);
+    } catch (err) {
+      console.warn('WebGL Renderer initialization error:', err);
+      callbacksRef.current.onReady?.();
+      return undefined;
     }
-    container.appendChild(renderer.domElement);
 
     const world = buildWorldScene(scene, quality);
     worldRef.current = world;
@@ -414,10 +424,12 @@ export default function GameCanvas({
     document.addEventListener('visibilitychange', onVis);
 
     const onResize = () => {
-      if (!container) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
+      if (!container || !renderer) return;
+      const w = container.clientWidth || window.innerWidth || 800;
+      const h = container.clientHeight || window.innerHeight || 600;
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);
 
