@@ -3,6 +3,6 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  base: '/AppreciateA/',
+  base: process.env.GITHUB_ACTIONS && !process.env.NETLIFY ? '/AppreciateA/' : '/',
   plugins: [react(), tailwindcss()],
 });
