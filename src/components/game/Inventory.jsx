@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Backpack, Flower2, Lock, X } from 'lucide-react';
 import { getInventorySummary } from '../../systems/CollectibleManager';
 
-export default function Inventory({ collectedItems, onClose }) {
+export default function Inventory({ collectedItems, onOpenCollectible, onClose }) {
   const [tab, setTab] = useState('all'); // 'all' | 'flowers'
   const summary = getInventorySummary(collectedItems);
   const displayItems = tab === 'flowers' ? summary.flowers : summary.items;
@@ -64,41 +64,56 @@ export default function Inventory({ collectedItems, onClose }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          {displayItems.map((item) => (
-            <div
-              key={item.id}
-              className={`rounded-2xl p-4 border transition-all ${
-                item.collected
-                  ? 'bg-white/88 border-white shadow-sm'
-                  : 'bg-white/40 border-white/50 opacity-65'
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 border border-black/5"
-                  style={{ backgroundColor: item.collected ? `${item.color}44` : '#E2E8F0' }}
-                >
-                  {item.collected ? item.emoji : <Lock className="w-4 h-4 text-[#64748B]" />}
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-semibold text-sm text-[#172747]">
-                      {item.collected ? item.name : 'Undiscovered'}
-                    </h3>
+          {displayItems.map((item) => {
+            const isReadable =
+              item.collected && (item.id === 'secret_letter' || item.id === 'special_bouquet');
+
+            const CardTag = isReadable ? 'button' : 'div';
+            return (
+              <CardTag
+                key={item.id}
+                type={isReadable ? 'button' : undefined}
+                onClick={isReadable ? () => onOpenCollectible?.(item.id) : undefined}
+                className={`rounded-2xl p-4 border text-left transition-all ${
+                  item.collected
+                    ? isReadable
+                      ? 'bg-white/95 border-[#ECAFC3] shadow-sm hover:-translate-y-0.5 cursor-pointer'
+                      : 'bg-white/88 border-white shadow-sm'
+                    : 'bg-white/40 border-white/50 opacity-65'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <div
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 border border-black/5"
+                    style={{ backgroundColor: item.collected ? `${item.color}44` : '#E2E8F0' }}
+                  >
+                    {item.collected ? item.emoji : <Lock className="w-4 h-4 text-[#64748B]" />}
                   </div>
-                  <p className="text-[11px] text-[#6B7A90] mb-1">{item.area}</p>
-                  <p className="text-xs text-[#4D5E78]">
-                    {item.collected ? item.description : 'Explore this area to collect.'}
-                  </p>
-                  {item.collected && tab === 'flowers' && (
-                    <p className="font-handwritten text-lg text-[#9E566E] mt-1.5">
-                      “{item.flowerNote}”
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-semibold text-sm text-[#172747]">
+                        {item.collected ? item.name : 'Undiscovered'}
+                      </h3>
+                    </div>
+                    <p className="text-[11px] text-[#6B7A90] mb-1">{item.area}</p>
+                    <p className="text-xs text-[#4D5E78]">
+                      {item.collected ? item.description : 'Explore this area to collect.'}
                     </p>
-                  )}
+                    {isReadable && (
+                      <p className="text-[11px] font-semibold text-[#9E566E] mt-1.5">
+                        {item.id === 'secret_letter' ? 'Tap to read letter 💌' : 'Tap to read bouquet note 💐'}
+                      </p>
+                    )}
+                    {item.collected && tab === 'flowers' && (
+                      <p className="font-handwritten text-lg text-[#9E566E] mt-1.5">
+                        “{item.flowerNote}”
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              </CardTag>
+            );
+          })}
         </div>
       </motion.div>
     </motion.div>

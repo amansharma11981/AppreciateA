@@ -202,26 +202,24 @@ function createCurvedStem(height = 1.35, curveX = 0.08, curveZ = 0.04, radius = 
   const geom = new THREE.TubeGeometry(curve, 12, radius, 7, false);
   const mat = new THREE.MeshStandardMaterial({
     color,
-    roughness: 0.72,
-    metalness: 0.02,
+    emissive: new THREE.Color('#2B3F24'),
+    emissiveIntensity: 0.14,
+    roughness: 0.68,
+    metalness: 0.0,
   });
   const mesh = new THREE.Mesh(geom, mat);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
+  mesh.castShadow = false;
+  mesh.receiveShadow = false;
   return { mesh, tip: curve.getPoint(1), curve };
 }
 
-function createPetalMaterial(color, emissive = 0x000000, roughness = 0.42) {
-  return new THREE.MeshPhysicalMaterial({
+function createPetalMaterial(color, emissive = null, roughness = 0.48) {
+  return new THREE.MeshStandardMaterial({
     color,
-    emissive,
-    emissiveIntensity: 0.06,
+    emissive: new THREE.Color(emissive || color),
+    emissiveIntensity: 0.24,
     roughness,
     metalness: 0.0,
-    transmission: 0.14,
-    thickness: 0.25,
-    sheen: 0.45,
-    sheenColor: new THREE.Color('#FFF5E9'),
     side: THREE.DoubleSide,
   });
 }
@@ -251,7 +249,6 @@ export function createRealisticTulip({
     leaf.position.set(lean * 0.22, 0.06 + idx * 0.08, 0);
     leaf.rotation.y = dir * 1.15 + idx * 0.4;
     leaf.rotation.x = 0.28;
-    leaf.castShadow = true;
     root.add(leaf);
   });
 
@@ -284,7 +281,6 @@ export function createRealisticTulip({
     pivot.rotation.y = angle;
     const mesh = new THREE.Mesh(outerPetalGeom, outerMat);
     mesh.rotation.x = 0.34;
-    mesh.castShadow = true;
     mesh.userData.baseOpen = 0.34;
     pivot.add(mesh);
     head.add(pivot);
@@ -297,7 +293,6 @@ export function createRealisticTulip({
     const mesh = new THREE.Mesh(innerPetalGeom, innerMat);
     mesh.rotation.x = 0.22;
     mesh.position.y = 0.015;
-    mesh.castShadow = true;
     mesh.userData.baseOpen = 0.22;
     pivot.add(mesh);
     head.add(pivot);
@@ -365,7 +360,6 @@ export function createRealisticDaisy({
     petal.rotation.x = variation;
     petal.position.z = 0.085;
     petal.scale.set(0.92 + (i % 2) * 0.12, 0.94 + (i % 3) * 0.05, 1);
-    petal.castShadow = true;
     petal.userData.baseOpen = variation;
     pivot.add(petal);
     head.add(pivot);
@@ -432,7 +426,6 @@ export function createRealisticRose({
       mesh.position.set(0, ring.y, ring.radius);
       mesh.rotation.x = ring.open;
       mesh.rotation.z = (i % 2 === 0 ? 1 : -1) * 0.08;
-      mesh.castShadow = true;
       mesh.userData.baseOpen = ring.open;
       pivot.add(mesh);
       head.add(pivot);
@@ -575,19 +568,22 @@ export function createRealisticBouquet() {
   wrapBackGeom.rotateX(Math.PI);
   const wrapBackMat = new THREE.MeshStandardMaterial({
     color: '#FFF5E9',
-    roughness: 0.78,
+    emissive: '#5C4A42',
+    emissiveIntensity: 0.14,
+    roughness: 0.72,
     side: THREE.DoubleSide,
   });
   const wrapBack = new THREE.Mesh(wrapBackGeom, wrapBackMat);
   wrapBack.position.y = -0.35;
-  wrapBack.castShadow = true;
   bouquet.add(wrapBack);
 
   const wrapOuterGeom = new THREE.ConeGeometry(0.68, 1.28, 28, 1, true);
   wrapOuterGeom.rotateX(Math.PI);
   const wrapOuterMat = new THREE.MeshStandardMaterial({
     color: '#FBE6EE',
-    roughness: 0.75,
+    emissive: '#6E4F5B',
+    emissiveIntensity: 0.14,
+    roughness: 0.7,
     side: THREE.DoubleSide,
   });
   const wrapOuter = new THREE.Mesh(wrapOuterGeom, wrapOuterMat);

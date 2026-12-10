@@ -26,6 +26,7 @@ export default function GameCanvas({
   onToggleJournal,
   onToggleInventory,
   onTogglePause,
+  onFinaleReady,
   onReady,
 }) {
   const mountRef = useRef(null);
@@ -49,6 +50,7 @@ export default function GameCanvas({
     onToggleInventory,
     onTogglePause,
     onClearCinematic,
+    onFinaleReady,
     onReady,
   });
 
@@ -63,6 +65,7 @@ export default function GameCanvas({
       onToggleInventory,
       onTogglePause,
       onClearCinematic,
+      onFinaleReady,
       onReady,
     };
   });
@@ -191,50 +194,102 @@ export default function GameCanvas({
     } else if (cinematicEvent.type === 'finale' && player) {
       world.setAtmosphere('secret');
       camCtrl.isCinematic = true;
+      const gy = world.secret.baseY;
+      world.secret.giftBox.userData.animating = true;
+      world.secret.finaleBouquet.userData.animating = true;
 
       const tl = gsap.timeline({
         onComplete: () => {
+          world.secret.giftBox.userData.animating = false;
+          world.secret.finaleBouquet.userData.animating = false;
           camCtrl.isCinematic = false;
           callbacksRef.current.onClearCinematic();
+          callbacksRef.current.onFinaleReady?.();
         },
       });
 
-      // Walk character gently near gift box & move camera close
+      // 1. Walk character gently beside gift box & frame camera nicely
       tl.to(player.position, {
-        x: -1.4,
+        x: -1.75,
         z: 33.4,
-        y: getWorldHeight(-1.4, 33.4),
-        duration: reduced ? 0.1 : 1.3,
+        y: getWorldHeight(-1.75, 33.4),
+        duration: reduced ? 0.1 : 1.25,
         ease: 'power2.out',
       })
         .to(
-          camera.position,
+          player.rotation,
           {
-            x: 2.8,
-            y: getWorldHeight(0, 34.8) + 2.6,
-            z: 39.2,
-            duration: reduced ? 0.1 : 1.6,
-            ease: 'power2.inOut',
-            onUpdate: () => camera.lookAt(0, getWorldHeight(0, 34.8) + 1.1, 34.8),
+            y: 0.65,
+            duration: reduced ? 0.1 : 0.8,
           },
           0
         )
-        // Open gift box lid
+        .to(
+          camera.position,
+          {
+            x: 3.1,
+            y: gy + 2.55,
+            z: 39.4,
+            duration: reduced ? 0.1 : 1.5,
+            ease: 'power2.inOut',
+            onUpdate: () => camera.lookAt(0, gy + 1.25, 34.8),
+          },
+          0
+        )
+        // 2. Open gift box lid
         .to(world.secret.lidGroup.rotation, {
-          x: -1.8,
-          duration: 0.9,
+          x: -1.95,
+          duration: reduced ? 0.05 : 0.85,
           ease: 'back.out(1.4)',
         })
-        // Bloom the 3D bouquet out of the gift box!
+        // 3. Make gift box shrink & disappear cleanly!
+        .to(world.secret.giftBox.scale, {
+          x: 0.01,
+          y: 0.01,
+          z: 0.01,
+          duration: reduced ? 0.05 : 0.65,
+          ease: 'power2.in',
+          onComplete: () => {
+            world.secret.giftBox.visible = false;
+          },
+        })
+        // 4. Reveal & bloom the 3D bouquet clearly in place
         .add(() => {
           world.secret.finaleBouquet.visible = true;
+          world.secret.finaleBouquet.position.y = gy + 0.55;
         })
-        .to(world.secret.finaleBouquet.scale, {
-          x: 1.5,
-          y: 1.5,
-          z: 1.5,
-          duration: 1.4,
-          ease: 'elastic.out(1, 0.65)',
+        .to(world.secret.bouquetLight, {
+          intensity: 2.1,
+          duration: 0.8,
+        })
+        .to(
+          world.secret.finaleBouquet.position,
+          {
+            y: gy + 1.12,
+            duration: reduced ? 0.05 : 1.1,
+            ease: 'power2.out',
+          },
+          '<'
+        )
+        .to(
+          world.secret.finaleBouquet.scale,
+          {
+            x: 1.78,
+            y: 1.78,
+            z: 1.78,
+            duration: reduced ? 0.05 : 1.4,
+            ease: 'elastic.out(1, 0.65)',
+          },
+          '<'
+        )
+        // 5. Hold & gently orbit so Amisha admires the full 3D bouquet before the message appears
+        .to(camera.position, {
+          x: 1.6,
+          y: gy + 2.35,
+          z: 39.8,
+          duration: reduced ? 0.1 : 3.2,
+          ease: 'sine.inOut',
+          onUpdate: () => camera.lookAt(0, gy + 1.35, 34.8),
         });
     }
   }, [cinematicEvent]);

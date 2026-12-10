@@ -200,7 +200,7 @@ export function buildWorldScene(scene, quality = 'medium') {
       type: 'gift_box',
       objectiveId: 'open_gift_box',
       requiredArea: 'secret',
-      oneShot: false,
+      oneShot: true,
       label: 'Open Special Gift Box',
       x: 0,
       z: 34.8,
@@ -230,6 +230,7 @@ export function buildWorldScene(scene, quality = 'medium') {
     if (m === 'mission_05') {
       if ((obj.flower_arch || 0) < 1) return { x: 0, z: 20.6 };
       if ((obj.magical_flower || 0) < 1) return { x: -4.2, z: 27.5 };
+      if ((obj.secret_letter || 0) < 1) return { x: 4.5, z: 27.5 };
       return { x: 0, z: 34.8 };
     }
     return null;
@@ -254,7 +255,12 @@ export function buildWorldScene(scene, quality = 'medium') {
       village.update(elapsed);
       sunset.update(elapsed, saveState.collectedEntityIds);
       moonlight.update(elapsed, saveState.collectedEntityIds);
-      secret.update(elapsed, saveState.unlockedAreas.includes('secret'), saveState.collectedEntityIds);
+      secret.update(
+        elapsed,
+        saveState.unlockedAreas.includes('secret'),
+        saveState.collectedEntityIds,
+        saveState.collectedItems
+      );
       fireflies.rotation.y = elapsed * 0.02;
 
       const markerTarget = getQuestMarkerTarget(saveState);

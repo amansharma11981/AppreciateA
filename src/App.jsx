@@ -139,15 +139,24 @@ export default function App() {
         audioManager.playClick();
         setActiveOverlay('secretLetter');
       } else if (item.type === 'gift_box') {
+        audioManager.playQuestComplete();
         setCinematicEvent({ type: 'finale', id: Date.now() });
-        triggerObjective(item.objectiveId, 1, 'gift_box_opened');
-        setTimeout(() => {
-          setActiveOverlay('ending');
-        }, 2500);
       }
     },
     [setActiveOverlay, setCinematicEvent, setDialogueQueue, setIceCreamShopOpen, triggerObjective]
   );
+
+  const handleFinaleReady = useCallback(() => {
+    setActiveOverlay('ending');
+  }, [setActiveOverlay]);
+
+  const handleCollectSecretLetter = useCallback(() => {
+    triggerObjective('secret_letter', 1, 'secret_letter_collected', ['secret_letter']);
+  }, [triggerObjective]);
+
+  const handleCollectBouquet = useCallback(() => {
+    triggerObjective('open_gift_box', 1, 'gift_box_opened', ['special_bouquet']);
+  }, [triggerObjective]);
 
   if (!hasWebGL) {
     return (
@@ -202,6 +211,7 @@ export default function App() {
           onTogglePause={() =>
             setActiveOverlay((curr) => (curr === 'pause' ? null : 'pause'))
           }
+          onFinaleReady={handleFinaleReady}
           onReady={() => setWorldLoaded(true)}
         />
 
@@ -253,6 +263,9 @@ export default function App() {
           {activeOverlay === 'inventory' && (
             <Inventory
               collectedItems={saveState.collectedItems}
+              onOpenCollectible={(id) =>
+                setActiveOverlay(id === 'secret_letter' ? 'secretLetter' : 'ending')
+              }
               onClose={() => setActiveOverlay(null)}
             />
           )}
@@ -280,8 +293,26 @@ export default function App() {
           {(activeOverlay === 'secretLetter' || activeOverlay === 'ending') && (
             <EndingModal
               variant={activeOverlay === 'ending' ? 'ending' : 'letter'}
-              onClose={() => setActiveOverlay(null)}
+              isCollected={
+                activeOverlay === 'ending'
+                  ? saveState.collectedItems.includes('special_bouquet')
+                  : saveState.collectedItems.includes('secret_letter')
+              }
+              onCollect={
+                activeOverlay === 'ending' ? handleCollectBouquet : handleCollectSecretLetter
+              }
+              onClose={() => {
+                if (activeOverlay === 'ending' && !saveState.collectedItems.includes('special_bouquet')) {
+                  handleCollectBouquet();
+                } else if (activeOverlay === 'secretLetter' && !saveState.collectedItems.includes('secret_letter')) {
+                  handleCollectSecretLetter();
+                }
+                setActiveOverlay(null);
+              }}
               onReturnMenu={() => {
+                if (!saveState.collectedItems.includes('special_bouquet')) {
+                  handleCollectBouquet();
+                }
                 setActiveOverlay(null);
                 setScreen('menu');
               }}

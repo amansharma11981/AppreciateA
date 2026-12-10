@@ -69,6 +69,26 @@ export const COLLECTIBLES = [
     description: 'The rarest blossom in the garden, glowing softly just for Amisha.',
     flowerNote: 'The world is a little more beautiful with you in it.',
   },
+  {
+    id: 'secret_letter',
+    name: 'Secret Letter',
+    category: 'keepsake',
+    emoji: '💌',
+    color: '#FFF5E9',
+    area: 'The Secret Garden',
+    description: 'A heartfelt handwritten letter tucked beneath the blossom tree.',
+    flowerNote: 'You are appreciated, valued, and deserve all the flowers in the world.',
+  },
+  {
+    id: 'special_bouquet',
+    name: 'Virtual Flower Bouquet',
+    category: 'flower',
+    emoji: '💐',
+    color: '#ECAFC3',
+    area: 'The Secret Garden',
+    description: "A radiant bouquet of pink tulips, white daisies, roses, lavender & baby's breath.",
+    flowerNote: 'Keep blooming, Amisha. Your little world will always be here.',
+  },
 ];
 
 export const COLLECTIBLE_MAP = Object.fromEntries(COLLECTIBLES.map((c) => [c.id, c]));

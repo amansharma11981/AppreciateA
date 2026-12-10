@@ -17,6 +17,7 @@ export function getDefaultSaveState() {
       moonstone: 0,
       flower_arch: 0,
       magical_flower: 0,
+      secret_letter: 0,
       open_gift_box: 0,
     },
     collectedItems: [],

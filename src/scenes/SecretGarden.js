@@ -36,7 +36,7 @@ export function buildSecretGarden(scene, quality, colliders) {
       new THREE.MeshStandardMaterial({
         color: i % 2 === 0 ? '#ECAFC3' : '#C9B9E8',
         emissive: '#ECAFC3',
-        emissiveIntensity: 0.22,
+        emissiveIntensity: 0.24,
       })
     );
     rose.position.set(Math.cos(t) * 2.5, 1.4 + Math.sin(t) * 2.5, 0.12);
@@ -75,7 +75,7 @@ export function buildSecretGarden(scene, quality, colliders) {
   scene.add(fountain);
   colliders.push({ x: 0, z: 29.5, r: 1.8 });
 
-  // Glowing Flowers & Blossom Trees inside Secret Garden
+  // Blossom Trees inside Secret Garden
   [
     [-7.5, 25.5, true],
     [7.5, 25.5, true],
@@ -116,11 +116,11 @@ export function buildSecretGarden(scene, quality, colliders) {
   envelopeProp.position.set(4.5, getWorldHeight(4.5, 27.5) + 0.72, 27.5);
   const envBody = new THREE.Mesh(
     new THREE.BoxGeometry(0.48, 0.04, 0.34),
-    new THREE.MeshStandardMaterial({ color: '#FFF5E9', emissive: '#ECAFC3', emissiveIntensity: 0.4 })
+    new THREE.MeshStandardMaterial({ color: '#FFF5E9', emissive: '#ECAFC3', emissiveIntensity: 0.45 })
   );
   const envSeal = new THREE.Mesh(
     new THREE.CylinderGeometry(0.06, 0.06, 0.05, 12),
-    new THREE.MeshStandardMaterial({ color: '#ECAFC3' })
+    new THREE.MeshStandardMaterial({ color: '#ECAFC3', emissive: '#ECAFC3', emissiveIntensity: 0.3 })
   );
   envSeal.position.y = 0.015;
   envelopeProp.add(envBody, envSeal);
@@ -133,12 +133,21 @@ export function buildSecretGarden(scene, quality, colliders) {
 
   const boxBase = new THREE.Mesh(
     new THREE.BoxGeometry(1.15, 0.85, 1.15),
-    new THREE.MeshStandardMaterial({ color: '#FFF5E9', roughness: 0.55 })
+    new THREE.MeshStandardMaterial({
+      color: '#FFF5E9',
+      emissive: '#FFE8D8',
+      emissiveIntensity: 0.16,
+      roughness: 0.5,
+    })
   );
   boxBase.position.y = 0.425;
-  boxBase.castShadow = quality !== 'low';
 
-  const ribbonMat = new THREE.MeshStandardMaterial({ color: '#ECAFC3', roughness: 0.38 });
+  const ribbonMat = new THREE.MeshStandardMaterial({
+    color: '#ECAFC3',
+    emissive: '#ECAFC3',
+    emissiveIntensity: 0.16,
+    roughness: 0.36,
+  });
   const rib1 = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.88, 0.2), ribbonMat);
   rib1.position.y = 0.44;
   const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.88, 1.18), ribbonMat);
@@ -148,7 +157,12 @@ export function buildSecretGarden(scene, quality, colliders) {
   lidGroup.position.set(0, 0.92, -0.58);
   const lid = new THREE.Mesh(
     new THREE.BoxGeometry(1.24, 0.22, 1.24),
-    new THREE.MeshStandardMaterial({ color: '#ECAFC3', roughness: 0.5 })
+    new THREE.MeshStandardMaterial({
+      color: '#ECAFC3',
+      emissive: '#ECAFC3',
+      emissiveIntensity: 0.18,
+      roughness: 0.45,
+    })
   );
   lid.position.set(0, 0, 0.58);
   lidGroup.add(lid);
@@ -168,11 +182,27 @@ export function buildSecretGarden(scene, quality, colliders) {
   scene.add(giftBox);
   colliders.push({ x: 0, z: 34.8, r: 0.9 });
 
-  // 3D Bouquet that blooms around the character / gift box at the ending!
+  // Dedicated Warm Bouquet Showcase Light & Luminous 3D Bouquet (shown cleanly after box disappears)
+  const bouquetLight = new THREE.PointLight('#FFF0EA', 0, 10);
+  bouquetLight.position.set(0, gy + 2.8, 36.2);
+  scene.add(bouquetLight);
+
   const finaleBouquet = createRealisticBouquet();
-  finaleBouquet.position.set(0, gy + 0.5, 34.8);
+  finaleBouquet.position.set(0, gy + 1.08, 34.8);
   finaleBouquet.scale.setScalar(0.001);
   finaleBouquet.visible = false;
+
+  const bouquetHalo = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: createSoftGlowTexture('rgba(255, 235, 245, 0.9)', 'rgba(201, 185, 232, 0)'),
+      transparent: true,
+      opacity: 0.72,
+      depthWrite: false,
+    })
+  );
+  bouquetHalo.position.set(0, 0.2, 0);
+  bouquetHalo.scale.set(2.8, 2.8, 1);
+  finaleBouquet.add(bouquetHalo);
   scene.add(finaleBouquet);
 
   // Decorative glowing garden tulips
@@ -193,19 +223,41 @@ export function buildSecretGarden(scene, quality, colliders) {
 
   return {
     gateVeil,
+    giftBox,
     lidGroup,
     finaleBouquet,
+    bouquetLight,
     magicalFlower,
-    update(elapsed, secretUnlocked, collectedEntityIds) {
+    envelopeProp,
+    baseY: gy,
+    update(elapsed, secretUnlocked, collectedEntityIds, collectedItems = []) {
       gateVeil.visible = !secretUnlocked;
       crystalSpire.rotation.y = elapsed * 0.8;
-      envelopeProp.position.y = getWorldHeight(4.5, 27.5) + 0.72 + Math.sin(elapsed * 2.2) * 0.06;
-      envelopeProp.rotation.y = elapsed * 0.75;
 
       const done = new Set(collectedEntityIds);
+      const itemsSet = new Set(collectedItems);
+
+      // Hide envelope prop once collected into Backpack (still readable from Backpack!)
+      envelopeProp.visible = !itemsSet.has('secret_letter');
+      if (envelopeProp.visible) {
+        envelopeProp.position.y = getWorldHeight(4.5, 27.5) + 0.72 + Math.sin(elapsed * 2.2) * 0.06;
+        envelopeProp.rotation.y = elapsed * 0.75;
+      }
+
       magicalFlower.visible = !done.has('magical_flower_entity');
       if (magicalFlower.visible) {
         magicalFlower.rotation.y = elapsed * 0.45;
+      }
+
+      const boxOpened = done.has('gift_box_opened');
+      if (boxOpened && !giftBox.userData.animating) {
+        giftBox.visible = false;
+        finaleBouquet.visible = true;
+        if (!finaleBouquet.userData.animating && finaleBouquet.scale.x < 1.5) {
+          finaleBouquet.scale.setScalar(1.75);
+          finaleBouquet.position.y = gy + 1.08;
+          bouquetLight.intensity = 1.9;
+        }
       }
 
       if (finaleBouquet.visible) {

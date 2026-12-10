@@ -1,8 +1,14 @@
 import { motion } from 'framer-motion';
-import { Sparkles, X } from 'lucide-react';
+import { Check, Sparkles, X } from 'lucide-react';
 import { FINAL_GIFT_PARAGRAPHS, SECRET_LETTER_PARAGRAPHS } from '../../data/dialogues';
 
-export default function EndingModal({ variant = 'ending', onClose, onReturnMenu }) {
+export default function EndingModal({
+  variant = 'ending',
+  isCollected = false,
+  onCollect,
+  onClose,
+  onReturnMenu,
+}) {
   const isEnding = variant === 'ending';
   const paragraphs = isEnding ? FINAL_GIFT_PARAGRAPHS : SECRET_LETTER_PARAGRAPHS;
 
@@ -33,7 +39,7 @@ export default function EndingModal({ variant = 'ending', onClose, onReturnMenu 
 
         <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9E566E] mb-4">
           <Sparkles className="w-4 h-4" />
-          <span>{isEnding ? 'The Secret Garden Gift 🎁' : 'A Little Reminder for You 💌'}</span>
+          <span>{isEnding ? 'Your Virtual Bouquet & Final Gift 💐' : 'A Little Reminder for You 💌'}</span>
         </div>
 
         <div className="font-serif-display text-xl sm:text-[1.4rem] leading-[1.82] space-y-4">
@@ -63,6 +69,28 @@ export default function EndingModal({ variant = 'ending', onClose, onReturnMenu 
         </div>
 
         <div className="mt-8 pt-5 border-t border-[#E8D5C4]/70 flex flex-wrap gap-3 justify-center">
+          {onCollect && (
+            <button
+              type="button"
+              onClick={onCollect}
+              disabled={isCollected}
+              className={`px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all ${
+                isCollected
+                  ? 'bg-[#91AD88]/25 text-[#3B5934] border border-[#91AD88]/50 cursor-default'
+                  : 'bg-[#ECAFC3] hover:bg-[#e39db5] text-[#172747] shadow-md cursor-pointer'
+              }`}
+            >
+              {isCollected ? (
+                <>
+                  <Check className="w-4 h-4" />
+                  <span>{isEnding ? 'Bouquet Saved in Backpack' : 'Letter Saved in Backpack'}</span>
+                </>
+              ) : (
+                <span>{isEnding ? '💐 Collect Bouquet into Backpack' : '💌 Collect Letter into Backpack'}</span>
+              )}
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onClose}
@@ -70,6 +98,7 @@ export default function EndingModal({ variant = 'ending', onClose, onReturnMenu 
           >
             Continue Exploring Garden
           </button>
+
           {isEnding && onReturnMenu && (
             <button
               type="button"

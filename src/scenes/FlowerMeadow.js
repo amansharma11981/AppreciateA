@@ -180,7 +180,13 @@ export function buildFlowerMeadow(scene, quality, windUniforms, colliders) {
   applyWindShader(stemMat, windUniforms, 0.12, 1.8);
 
   const petalGeom = createSculptedPetalGeometry({ width: 0.14, length: 0.23, cupDepth: 0.06, bendBack: 0.04 });
-  const petalMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.44, side: THREE.DoubleSide });
+  const petalMat = new THREE.MeshStandardMaterial({
+    color: '#FFFFFF',
+    emissive: '#FFEFF5',
+    emissiveIntensity: 0.16,
+    roughness: 0.48,
+    side: THREE.DoubleSide,
+  });
   applyWindShader(petalMat, windUniforms, 0.12, 1.5);
 
   const stemInst = new THREE.InstancedMesh(stemGeom, stemMat, flowerCount);
