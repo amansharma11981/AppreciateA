@@ -4,96 +4,198 @@ import { createCloudPuffTexture, createSoftGlowTexture } from '../utils/threeHel
 
 export const ATMOSPHERE_PRESETS = {
   day: {
-    skyTop: '#89C5EE',
-    skyHorizon: '#E9F7FF',
-    fogColor: '#DCF0FB',
-    fogDensity: 0.011,
-    sunColor: '#FFF5E0',
-    sunIntensity: 1.5,
-    sunPos: [18, 24, -18],
-    hemiSky: '#DFF2FF',
-    hemiGround: '#7B9B72',
-    hemiIntensity: 1.05,
-    waterColor: '#76B5D8',
-    moonOpacity: 0.1,
+    skyTop: '#5FA8E6',
+    skyMid: '#9FD4F7',
+    skyHorizon: '#EFF8FF',
+    sunGlowColor: '#FFF4D6',
+    sunDir: [0.35, 0.58, -0.73],
+    sunHaloStrength: 0.45,
+    fogColor: '#DCEFF9',
+    fogDensity: 0.0095,
+    sunColor: '#FFF6E3',
+    sunIntensity: 1.55,
+    sunPos: [18, 26, -24],
+    hemiSky: '#DDF1FF',
+    hemiGround: '#6B8D63',
+    hemiIntensity: 1.0,
+    cloudTint: '#FFFFFF',
+    cloudOpacity: 0.72,
+    waterColor: '#5B9FC7',
+    moonOpacity: 0.14,
     starOpacity: 0.0,
     fireflyOpacity: 0.12,
-    sunSpriteOpacity: 0.9,
-    sunSpriteY: 19,
   },
   village: {
-    skyTop: '#95CBF0',
+    skyTop: '#6DB3EB',
+    skyMid: '#B8DFF8',
     skyHorizon: '#FFF3E8',
-    fogColor: '#F3EEEB',
-    fogDensity: 0.011,
-    sunColor: '#FFF0DA',
-    sunIntensity: 1.45,
-    sunPos: [20, 22, -14],
+    sunGlowColor: '#FFE8CE',
+    sunDir: [0.42, 0.5, -0.75],
+    sunHaloStrength: 0.5,
+    fogColor: '#F2ECE7',
+    fogDensity: 0.0095,
+    sunColor: '#FFF1DB',
+    sunIntensity: 1.5,
+    sunPos: [20, 22, -16],
     hemiSky: '#F8F2EE',
-    hemiGround: '#8CA381',
-    hemiIntensity: 1.08,
-    waterColor: '#81BBD9',
-    moonOpacity: 0.12,
+    hemiGround: '#829978',
+    hemiIntensity: 1.05,
+    cloudTint: '#FFF8F3',
+    cloudOpacity: 0.74,
+    waterColor: '#69A8CA',
+    moonOpacity: 0.15,
     starOpacity: 0.0,
-    fireflyOpacity: 0.15,
-    sunSpriteOpacity: 0.85,
-    sunSpriteY: 17,
+    fireflyOpacity: 0.18,
   },
   sunset: {
-    skyTop: '#5E6FA8',
-    skyHorizon: '#FFB99E',
-    fogColor: '#F4BEAD',
-    fogDensity: 0.013,
-    sunColor: '#FFAF84',
-    sunIntensity: 1.42,
-    sunPos: [0, 6.5, -44],
-    hemiSky: '#FFD2BC',
-    hemiGround: '#6C6470',
-    hemiIntensity: 0.92,
-    waterColor: '#DE9B99',
+    skyTop: '#2E3B6E',
+    skyMid: '#BA7B9A',
+    skyHorizon: '#FFB68A',
+    sunGlowColor: '#FFD6A5',
+    sunDir: [0.0, 0.11, -0.99],
+    sunHaloStrength: 1.15,
+    fogColor: '#E8A89A',
+    fogDensity: 0.0115,
+    sunColor: '#FFAC7A',
+    sunIntensity: 1.65,
+    sunPos: [0, 5.5, -48],
+    hemiSky: '#FFCAB0',
+    hemiGround: '#595061',
+    hemiIntensity: 0.88,
+    cloudTint: '#FFD2B8',
+    cloudOpacity: 0.82,
+    waterColor: '#B87B8C',
     moonOpacity: 0.45,
     starOpacity: 0.35,
-    fireflyOpacity: 0.55,
-    sunSpriteOpacity: 0.95,
-    sunSpriteY: 5.5,
+    fireflyOpacity: 0.65,
   },
   night: {
-    skyTop: '#0D182F',
-    skyHorizon: '#23365E',
-    fogColor: '#172747',
-    fogDensity: 0.014,
-    sunColor: '#C9D3FA',
-    sunIntensity: 0.78,
-    sunPos: [-22, 18, 12],
-    hemiSky: '#5C6CA8',
-    hemiGround: '#1D2940',
-    hemiIntensity: 0.82,
-    waterColor: '#233B6A',
+    skyTop: '#070F22',
+    skyMid: '#132245',
+    skyHorizon: '#283F6E',
+    sunGlowColor: '#6478B8',
+    sunDir: [-0.45, 0.34, -0.82],
+    sunHaloStrength: 0.15,
+    fogColor: '#132242',
+    fogDensity: 0.0125,
+    sunColor: '#BFCBF9',
+    sunIntensity: 0.85,
+    sunPos: [-22, 20, -24],
+    hemiSky: '#586BA8',
+    hemiGround: '#182438',
+    hemiIntensity: 0.78,
+    cloudTint: '#485D8B',
+    cloudOpacity: 0.48,
+    waterColor: '#1C3159',
     moonOpacity: 1.0,
-    starOpacity: 0.95,
-    fireflyOpacity: 0.98,
-    sunSpriteOpacity: 0.0,
-    sunSpriteY: -8,
+    starOpacity: 0.98,
+    fireflyOpacity: 1.0,
   },
   secret: {
-    skyTop: '#2E2B5F',
-    skyHorizon: '#ECAFC3',
-    fogColor: '#6E5D8F',
-    fogDensity: 0.012,
-    sunColor: '#FFE5EC',
-    sunIntensity: 1.15,
-    sunPos: [8, 16, 24],
+    skyTop: '#23204E',
+    skyMid: '#7C5D99',
+    skyHorizon: '#F2B5CA',
+    sunGlowColor: '#FFE0EC',
+    sunDir: [0.22, 0.28, 0.93],
+    sunHaloStrength: 0.68,
+    fogColor: '#6E5B8E',
+    fogDensity: 0.011,
+    sunColor: '#FFE6EE',
+    sunIntensity: 1.2,
+    sunPos: [8, 16, 26],
     hemiSky: '#E9D6F8',
-    hemiGround: '#5F7765',
-    hemiIntensity: 0.98,
-    waterColor: '#7B7BB5',
-    moonOpacity: 0.75,
-    starOpacity: 0.72,
-    fireflyOpacity: 0.92,
-    sunSpriteOpacity: 0.35,
-    sunSpriteY: 8,
+    hemiGround: '#597262',
+    hemiIntensity: 0.96,
+    cloudTint: '#F2D3E6',
+    cloudOpacity: 0.7,
+    waterColor: '#686CA8',
+    moonOpacity: 0.78,
+    starOpacity: 0.75,
+    fireflyOpacity: 0.95,
   },
 };
+
+/**
+ * Generates realistic lunar maria + multi-scale crater albedo and bump textures.
+ */
+function createRealisticMoonTextures() {
+  const size = 512;
+  const albedoCanvas = document.createElement('canvas');
+  albedoCanvas.width = size;
+  albedoCanvas.height = size;
+  const ctx = albedoCanvas.getContext('2d');
+
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = size;
+  bumpCanvas.height = size;
+  const bctx = bumpCanvas.getContext('2d');
+
+  ctx.fillStyle = '#E6E7F2';
+  ctx.fillRect(0, 0, size, size);
+  bctx.fillStyle = '#808080';
+  bctx.fillRect(0, 0, size, size);
+
+  // Dark lunar maria patches
+  const maria = [
+    [160, 190, 88, 0.34],
+    [255, 160, 74, 0.28],
+    [325, 225, 95, 0.32],
+    [210, 295, 68, 0.26],
+    [360, 145, 58, 0.25],
+    [120, 290, 52, 0.22],
+  ];
+  maria.forEach(([x, y, r, alpha]) => {
+    const g = ctx.createRadialGradient(x, y, r * 0.15, x, y, r);
+    g.addColorStop(0, `rgba(128, 134, 162, ${alpha})`);
+    g.addColorStop(0.65, `rgba(148, 154, 180, ${alpha * 0.6})`);
+    g.addColorStop(1, 'rgba(230, 231, 242, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Deterministic pseudo-random craters with rims & shadows
+  let seed = 42;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  for (let i = 0; i < 95; i++) {
+    const cx = 30 + rand() * (size - 60);
+    const cy = 30 + rand() * (size - 60);
+    const cr = 4 + Math.pow(rand(), 2) * 26;
+
+    // Albedo depression + rim
+    const ag = ctx.createRadialGradient(cx, cy, cr * 0.15, cx, cy, cr);
+    ag.addColorStop(0, 'rgba(130, 136, 165, 0.26)');
+    ag.addColorStop(0.75, 'rgba(165, 170, 195, 0.12)');
+    ag.addColorStop(0.92, 'rgba(250, 250, 255, 0.22)');
+    ag.addColorStop(1, 'rgba(230, 231, 242, 0)');
+    ctx.fillStyle = ag;
+    ctx.beginPath();
+    ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bump depression + raised rim
+    const bg = bctx.createRadialGradient(cx, cy, cr * 0.1, cx, cy, cr);
+    bg.addColorStop(0, 'rgba(40, 40, 40, 0.65)');
+    bg.addColorStop(0.76, 'rgba(95, 95, 95, 0.45)');
+    bg.addColorStop(0.92, 'rgba(220, 220, 220, 0.7)');
+    bg.addColorStop(1, 'rgba(128, 128, 128, 0)');
+    bctx.fillStyle = bg;
+    bctx.beginPath();
+    bctx.arc(cx, cy, cr, 0, Math.PI * 2);
+    bctx.fill();
+  }
+
+  const map = new THREE.CanvasTexture(albedoCanvas);
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  map.needsUpdate = true;
+  bumpMap.needsUpdate = true;
+  return { map, bumpMap };
+}
 
 export class EnvironmentManager {
   constructor(scene, quality = 'medium') {
@@ -104,33 +206,55 @@ export class EnvironmentManager {
     const preset = ATMOSPHERE_PRESETS.day;
     scene.fog = new THREE.FogExp2(preset.fogColor, preset.fogDensity);
 
-    // Sky Dome Shader
+    // Realistic Atmospheric Scattering Sky Dome
     this.skyUniforms = {
       uTopColor: { value: new THREE.Color(preset.skyTop) },
+      uMidColor: { value: new THREE.Color(preset.skyMid) },
       uHorizonColor: { value: new THREE.Color(preset.skyHorizon) },
+      uSunGlowColor: { value: new THREE.Color(preset.sunGlowColor) },
+      uSunDir: { value: new THREE.Vector3(...preset.sunDir).normalize() },
+      uSunHaloStrength: { value: preset.sunHaloStrength },
     };
 
     const skyDome = new THREE.Mesh(
-      new THREE.SphereGeometry(85, 32, 20),
+      new THREE.SphereGeometry(92, 40, 24),
       new THREE.ShaderMaterial({
         uniforms: this.skyUniforms,
         side: THREE.BackSide,
         depthWrite: false,
         vertexShader: `
-          varying vec3 vWorldPos;
+          varying vec3 vWorldDir;
           void main() {
             vec4 wp = modelMatrix * vec4(position, 1.0);
-            vWorldPos = wp.xyz;
+            vWorldDir = normalize(wp.xyz);
             gl_Position = projectionMatrix * viewMatrix * wp;
           }
         `,
         fragmentShader: `
           uniform vec3 uTopColor;
+          uniform vec3 uMidColor;
           uniform vec3 uHorizonColor;
-          varying vec3 vWorldPos;
+          uniform vec3 uSunGlowColor;
+          uniform vec3 uSunDir;
+          uniform float uSunHaloStrength;
+          varying vec3 vWorldDir;
+
           void main() {
-            float h = clamp((vWorldPos.y + 6.0) / 52.0, 0.0, 1.0);
-            vec3 col = mix(uHorizonColor, uTopColor, smoothstep(0.0, 0.85, h));
+            vec3 dir = normalize(vWorldDir);
+            float h = clamp(dir.y, 0.0, 1.0);
+
+            vec3 col = mix(uHorizonColor, uMidColor, smoothstep(0.0, 0.28, h));
+            col = mix(col, uTopColor, smoothstep(0.24, 0.85, h));
+
+            // Mie forward scattering solar aureole + crisp soft sun disc
+            float sunDot = max(dot(dir, normalize(uSunDir)), 0.0);
+            float broadGlow = pow(sunDot, 5.0) * 0.42 * uSunHaloStrength;
+            float tightGlow = pow(sunDot, 42.0) * 0.65 * uSunHaloStrength;
+            float sunDisc = smoothstep(0.9982, 0.9994, sunDot) * uSunHaloStrength;
+
+            col += uSunGlowColor * (broadGlow + tightGlow);
+            col = mix(col, vec3(1.0, 0.97, 0.9), clamp(sunDisc, 0.0, 1.0));
+
             gl_FragColor = vec4(col, 1.0);
           }
         `,
@@ -154,42 +278,50 @@ export class EnvironmentManager {
       this.sunLight.shadow.camera.right = 38;
       this.sunLight.shadow.camera.top = 38;
       this.sunLight.shadow.camera.bottom = -38;
+      this.sunLight.shadow.bias = -0.0005;
     }
     scene.add(this.sunLight);
 
-    // Sun Visual Sprite
-    const sunTex = createSoftGlowTexture('rgba(255, 245, 215, 0.96)', 'rgba(255, 190, 150, 0)');
-    this.sunSprite = new THREE.Sprite(
-      new THREE.SpriteMaterial({ map: sunTex, transparent: true, opacity: preset.sunSpriteOpacity, depthWrite: false })
-    );
-    this.sunSprite.position.set(0, preset.sunSpriteY, -54);
-    this.sunSprite.scale.set(16, 16, 1);
-    scene.add(this.sunSprite);
-
-    // Crescent Moon + Halo
+    // Realistic 3D Cratered Moon Sphere with Directional Crescent Phase
     const moonGroup = new THREE.Group();
-    moonGroup.position.set(-28, 22, -32);
-    this.moonDisc = new THREE.Mesh(
-      new THREE.CircleGeometry(2.5, 32),
-      new THREE.MeshBasicMaterial({ color: 0xe9eafb, transparent: true, opacity: preset.moonOpacity })
-    );
-    this.moonDisc.lookAt(0, 0, 0);
-    const moonHaloTex = createSoftGlowTexture('rgba(233, 234, 251, 0.8)', 'rgba(201, 185, 232, 0)');
+    moonGroup.position.set(-24, 21, -44);
+
+    const { map: moonMap, bumpMap: moonBump } = createRealisticMoonTextures();
+    this.moonMat = new THREE.MeshStandardMaterial({
+      map: moonMap,
+      bumpMap: moonBump,
+      bumpScale: 0.18,
+      roughness: 0.88,
+      metalness: 0.02,
+      emissive: new THREE.Color('#2B3B6B'),
+      emissiveIntensity: 0.35,
+      transparent: true,
+      opacity: preset.moonOpacity,
+    });
+    this.moonSphere = new THREE.Mesh(new THREE.SphereGeometry(3.2, 42, 32), this.moonMat);
+    this.moonSphere.rotation.y = 0.55;
+
+    // Dedicated phase light hitting the moon from the right-above to carve a crisp natural crescent
+    const moonPhaseLight = new THREE.DirectionalLight('#FFFDF9', 2.4);
+    moonPhaseLight.position.set(18, 10, 12);
+    moonGroup.add(moonPhaseLight);
+
+    const moonHaloTex = createSoftGlowTexture('rgba(233, 234, 251, 0.85)', 'rgba(180, 192, 245, 0)');
     this.moonHalo = new THREE.Sprite(
-      new THREE.SpriteMaterial({ map: moonHaloTex, transparent: true, opacity: preset.moonOpacity * 0.8, depthWrite: false })
+      new THREE.SpriteMaterial({ map: moonHaloTex, transparent: true, opacity: preset.moonOpacity * 0.78, depthWrite: false })
     );
-    this.moonHalo.scale.set(13, 13, 1);
-    moonGroup.add(this.moonHalo, this.moonDisc);
+    this.moonHalo.scale.set(16, 16, 1);
+    moonGroup.add(this.moonHalo, this.moonSphere);
     scene.add(moonGroup);
 
-    // Starfield
-    const starCount = quality === 'low' ? 120 : 240;
+    // Twinkling Starfield
+    const starCount = quality === 'low' ? 140 : 280;
     const starGeom = new THREE.BufferGeometry();
     const starPos = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
       const theta = Math.random() * Math.PI * 2;
-      const phi = Math.random() * Math.PI * 0.43;
-      const r = 72;
+      const phi = Math.random() * Math.PI * 0.44;
+      const r = 76;
       starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       starPos[i * 3 + 1] = r * Math.cos(phi) + 4;
       starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
@@ -197,44 +329,59 @@ export class EnvironmentManager {
     starGeom.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
     this.starMat = new THREE.PointsMaterial({
       map: createSoftGlowTexture('rgba(233, 234, 251, 1)', 'rgba(233, 234, 251, 0)'),
-      size: 0.85,
+      size: 0.9,
       transparent: true,
       opacity: preset.starOpacity,
       depthWrite: false,
     });
     scene.add(new THREE.Points(starGeom, this.starMat));
 
-    // Drifting Clouds
-    const cloudCount = quality === 'low' ? 8 : quality === 'medium' ? 14 : 18;
-    const cloudTex = createCloudPuffTexture('#F8FCFF');
+    // Multi-layered Soft Volumetric-Feel Clouds
+    const cloudCount = quality === 'low' ? 10 : quality === 'medium' ? 16 : 22;
+    const cloudTex = createCloudPuffTexture('#FFFFFF');
     for (let i = 0; i < cloudCount; i++) {
       const sprite = new THREE.Sprite(
-        new THREE.SpriteMaterial({ map: cloudTex, transparent: true, opacity: 0.65, depthWrite: false })
+        new THREE.SpriteMaterial({
+          map: cloudTex,
+          color: new THREE.Color(preset.cloudTint),
+          transparent: true,
+          opacity: preset.cloudOpacity,
+          depthWrite: false,
+        })
       );
-      const scale = 8 + (i % 4) * 3;
-      sprite.scale.set(scale * 1.9, scale * 0.85, 1);
-      sprite.position.set(-48 + (i / cloudCount) * 96, 17 + (i % 4) * 2.5, -42 + (i % 5) * 18);
+      const scale = 9 + (i % 4) * 3.2;
+      sprite.scale.set(scale * 2.0, scale * 0.85, 1);
+      sprite.position.set(-50 + (i / cloudCount) * 100, 16 + (i % 4) * 2.6, -48 + (i % 5) * 19);
       sprite.userData = { speed: 0.35 + (i % 3) * 0.16 };
       scene.add(sprite);
       this.clouds.push(sprite);
     }
   }
 
-  transitionTo(modeKey, waterUniformsList = [], fireflyMat = null, duration = 2.0) {
+  transitionTo(modeKey, waterUniformsList = [], fireflyMat = null, duration = 2.1) {
     if (this.currentMode === modeKey) return;
     this.currentMode = modeKey;
     const target = ATMOSPHERE_PRESETS[modeKey] || ATMOSPHERE_PRESETS.day;
 
     const topC = new THREE.Color(target.skyTop);
+    const midC = new THREE.Color(target.skyMid);
     const horC = new THREE.Color(target.skyHorizon);
+    const sunGlowC = new THREE.Color(target.sunGlowColor);
     const fogC = new THREE.Color(target.fogColor);
     const sunC = new THREE.Color(target.sunColor);
     const hemiSkyC = new THREE.Color(target.hemiSky);
     const hemiGroundC = new THREE.Color(target.hemiGround);
+    const cloudC = new THREE.Color(target.cloudTint);
     const waterC = new THREE.Color(target.waterColor);
+    const sunDir = new THREE.Vector3(...target.sunDir).normalize();
 
     gsap.to(this.skyUniforms.uTopColor.value, { r: topC.r, g: topC.g, b: topC.b, duration, ease: 'power2.inOut' });
+    gsap.to(this.skyUniforms.uMidColor.value, { r: midC.r, g: midC.g, b: midC.b, duration, ease: 'power2.inOut' });
     gsap.to(this.skyUniforms.uHorizonColor.value, { r: horC.r, g: horC.g, b: horC.b, duration, ease: 'power2.inOut' });
+    gsap.to(this.skyUniforms.uSunGlowColor.value, { r: sunGlowC.r, g: sunGlowC.g, b: sunGlowC.b, duration });
+    gsap.to(this.skyUniforms.uSunDir.value, { x: sunDir.x, y: sunDir.y, z: sunDir.z, duration, ease: 'power2.inOut' });
+    gsap.to(this.skyUniforms.uSunHaloStrength, { value: target.sunHaloStrength, duration });
+
     gsap.to(this.scene.fog.color, { r: fogC.r, g: fogC.g, b: fogC.b, duration, ease: 'power2.inOut' });
     gsap.to(this.scene.fog, { density: target.fogDensity, duration });
 
@@ -252,11 +399,13 @@ export class EnvironmentManager {
     gsap.to(this.hemiLight.groundColor, { r: hemiGroundC.r, g: hemiGroundC.g, b: hemiGroundC.b, duration });
     gsap.to(this.hemiLight, { intensity: target.hemiIntensity, duration });
 
-    gsap.to(this.sunSprite.material, { opacity: target.sunSpriteOpacity, duration: duration * 0.8 });
-    gsap.to(this.sunSprite.position, { y: target.sunSpriteY, duration, ease: 'power2.inOut' });
+    this.clouds.forEach((c) => {
+      gsap.to(c.material.color, { r: cloudC.r, g: cloudC.g, b: cloudC.b, duration });
+      gsap.to(c.material, { opacity: target.cloudOpacity, duration });
+    });
 
-    gsap.to(this.moonDisc.material, { opacity: target.moonOpacity, duration });
-    gsap.to(this.moonHalo.material, { opacity: target.moonOpacity * 0.8, duration });
+    gsap.to(this.moonMat, { opacity: target.moonOpacity, duration });
+    gsap.to(this.moonHalo.material, { opacity: target.moonOpacity * 0.82, duration });
     gsap.to(this.starMat, { opacity: target.starOpacity, duration });
 
     waterUniformsList.forEach((wu) => {
@@ -264,7 +413,10 @@ export class EnvironmentManager {
         gsap.to(wu.uWaterColor.value, { r: waterC.r, g: waterC.g, b: waterC.b, duration });
       }
       if (wu?.uMoonGlow) {
-        gsap.to(wu.uMoonGlow, { value: modeKey === 'night' ? 1.0 : modeKey === 'sunset' ? 0.65 : 0.22, duration });
+        gsap.to(wu.uMoonGlow, {
+          value: modeKey === 'night' ? 1.0 : modeKey === 'sunset' ? 0.82 : 0.25,
+          duration,
+        });
       }
     });
 
@@ -276,7 +428,10 @@ export class EnvironmentManager {
   update(dt) {
     this.clouds.forEach((c) => {
       c.position.x += c.userData.speed * dt;
-      if (c.position.x > 50) c.position.x = -50;
+      if (c.position.x > 52) c.position.x = -52;
     });
+    if (this.moonSphere) {
+      this.moonSphere.rotation.y += dt * 0.015;
+    }
   }
 }

@@ -10,8 +10,8 @@ function createGlowingStarCollectible() {
     new THREE.MeshStandardMaterial({
       color: '#FFE6A8',
       emissive: '#FFB99E',
-      emissiveIntensity: 0.9,
-      roughness: 0.25,
+      emissiveIntensity: 0.95,
+      roughness: 0.22,
     })
   );
   const halo = new THREE.Sprite(
@@ -22,7 +22,7 @@ function createGlowingStarCollectible() {
       depthWrite: false,
     })
   );
-  halo.scale.set(1.4, 1.4, 1);
+  halo.scale.set(1.5, 1.5, 1);
   group.add(starCore, halo);
   group.userData = { starCore };
   return group;
@@ -34,39 +34,72 @@ export function buildSunsetHill(scene, quality, colliders) {
   const deckGroup = new THREE.Group();
   deckGroup.position.set(0, vy, -25.5);
 
-  const woodMat = new THREE.MeshStandardMaterial({ color: '#C69D78', roughness: 0.82 });
-  const deck = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 4.1, 0.28, 24), woodMat);
+  const woodMat = new THREE.MeshStandardMaterial({ color: '#B88D68', roughness: 0.82 });
+  const railMat = new THREE.MeshStandardMaterial({ color: '#9D7554', roughness: 0.84 });
+
+  // Multi-step timber terrace platform
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.35, 0.3, 28), woodMat);
   deck.position.y = 0.12;
   deck.receiveShadow = quality !== 'low';
   deckGroup.add(deck);
 
+  // Scenic Perimeter Wooden Posts & Warm Fairy Lanterns
+  const lanternOrbs = [];
+  for (let i = 0; i < 6; i++) {
+    const angle = -Math.PI * 0.85 + (i / 5) * Math.PI * 0.7;
+    const px = Math.cos(angle) * 3.7;
+    const pz = Math.sin(angle) * 3.7;
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.08, 1.15, 8), railMat);
+    post.position.set(px, 0.65, pz);
+    deckGroup.add(post);
+
+    if (i === 0 || i === 5 || i === 2 || i === 3) {
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 12, 10),
+        new THREE.MeshStandardMaterial({
+          color: '#FFF1CA',
+          emissive: '#FFBE78',
+          emissiveIntensity: 1.1,
+        })
+      );
+      bulb.position.set(px, 1.28, pz);
+      deckGroup.add(bulb);
+      lanternOrbs.push(bulb);
+    }
+  }
+
   // Pergola Arch framing the Sunset Horizon
-  [-2.6, 2.6].forEach((px) => {
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.9, 8), woodMat);
-    post.position.set(px, 1.5, -2.0);
+  [-2.7, 2.7].forEach((px) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.13, 3.1, 10), woodMat);
+    post.position.set(px, 1.6, -2.1);
     deckGroup.add(post);
   });
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.16, 0.26), woodMat);
-  beam.position.set(0, 2.95, -2.0);
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(6.1, 0.18, 0.28), woodMat);
+  beam.position.set(0, 3.15, -2.1);
   deckGroup.add(beam);
+
+  // Warm Sunset PointLight on Terrace
+  const terraceLight = new THREE.PointLight('#FFC394', 1.4, 10);
+  terraceLight.position.set(0, 2.6, -2.0);
+  deckGroup.add(terraceLight);
 
   // Glowing Viewpoint Orb / Lantern
   const lantern = new THREE.Mesh(
     new THREE.SphereGeometry(0.22, 16, 14),
-    new THREE.MeshStandardMaterial({ color: '#FFE0B5', emissive: '#FFB99E', emissiveIntensity: 0.95 })
+    new THREE.MeshStandardMaterial({ color: '#FFE4BA', emissive: '#FFB99E', emissiveIntensity: 1.0 })
   );
-  lantern.position.set(0, 1.15, -2.3);
+  lantern.position.set(0, 1.2, -2.4);
   deckGroup.add(lantern);
 
   scene.add(deckGroup);
-  colliders.push({ x: -2.6, z: -27.5, r: 0.35 }, { x: 2.6, z: -27.5, r: 0.35 });
+  colliders.push({ x: -2.7, z: -27.6, r: 0.35 }, { x: 2.7, z: -27.6, r: 0.35 });
 
   // Resting Bench overlooking the valley
   const bench = createBench();
-  bench.position.set(2.2, vy + 0.22, -24.2);
-  bench.rotation.y = -0.4;
+  bench.position.set(2.3, vy + 0.22, -24.1);
+  bench.rotation.y = -0.45;
   scene.add(bench);
-  colliders.push({ x: 2.2, z: -24.2, r: 0.95 });
+  colliders.push({ x: 2.3, z: -24.1, r: 0.95 });
 
   // Scenic Trees framing Sunset Hill
   [
@@ -106,6 +139,9 @@ export function buildSunsetHill(scene, quality, colliders) {
         }
       });
       lantern.scale.setScalar(1 + Math.sin(elapsed * 2.0) * 0.08);
+      lanternOrbs.forEach((orb, idx) => {
+        orb.material.emissiveIntensity = 0.95 + Math.sin(elapsed * 2.5 + idx) * 0.2;
+      });
     },
   };
 }

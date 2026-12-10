@@ -261,6 +261,8 @@ export default function GameCanvas({
       antialias: quality !== 'low',
       powerPreference: 'high-performance',
     });
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
     renderer.setSize(container.clientWidth, container.clientHeight);
     if (quality !== 'low') {

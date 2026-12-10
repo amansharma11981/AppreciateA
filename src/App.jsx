@@ -173,7 +173,7 @@ export default function App() {
         <SakuraController
           activeSection={sakuraTheme}
           userEnabled={saveState.settings.petalsEnabled}
-          zIndex={25}
+          zIndex={28}
         />
 
         <AnimatePresence>{!worldLoaded && <LoadingScreen />}</AnimatePresence>

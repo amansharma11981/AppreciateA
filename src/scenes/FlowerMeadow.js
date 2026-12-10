@@ -31,28 +31,59 @@ function applyWindShader(material, windUniforms, strength = 0.14, heightFactor =
 
 export function createCherryTree(blossom = true) {
   const tree = new THREE.Group();
-  const trunk = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.18, 0.3, 2.4, 10),
-    new THREE.MeshStandardMaterial({ color: 0x76584b, roughness: 0.9 })
-  );
-  trunk.position.y = 1.2;
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6f5143, roughness: 0.92 });
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.32, 2.5, 10), trunkMat);
+  trunk.position.y = 1.25;
   trunk.castShadow = true;
   tree.add(trunk);
 
-  const m1 = new THREE.MeshStandardMaterial({ color: blossom ? '#F5C4D6' : '#82A679', roughness: 0.84 });
-  const m2 = new THREE.MeshStandardMaterial({ color: blossom ? '#FFE5EE' : '#9BBA91', roughness: 0.82 });
+  // Secondary organic branches for realistic fantasy silhouette
+  [-0.45, 0.48].forEach((bx, idx) => {
+    const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.13, 1.35, 8), trunkMat);
+    branch.position.set(bx, 2.15, idx === 0 ? 0.2 : -0.2);
+    branch.rotation.z = bx > 0 ? -0.55 : 0.55;
+    branch.castShadow = true;
+    tree.add(branch);
+  });
+
+  const m1 = new THREE.MeshStandardMaterial({
+    color: blossom ? '#F7C6D8' : '#7CA374',
+    roughness: 0.82,
+    emissive: blossom ? '#ECAFC3' : '#000000',
+    emissiveIntensity: blossom ? 0.06 : 0,
+  });
+  const m2 = new THREE.MeshStandardMaterial({
+    color: blossom ? '#FFE8F0' : '#96BA8C',
+    roughness: 0.8,
+  });
 
   [
-    [0, 2.75, 0, 1.25, m1],
-    [-0.75, 2.35, 0.4, 0.9, m2],
-    [0.75, 2.4, -0.35, 0.92, m1],
-    [0.1, 3.15, 0.35, 0.88, m2],
+    [0, 2.85, 0, 1.3, m1],
+    [-0.82, 2.45, 0.42, 0.96, m2],
+    [0.82, 2.5, -0.35, 0.98, m1],
+    [0.12, 3.28, 0.38, 0.92, m2],
   ].forEach(([x, y, z, r, mat]) => {
     const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), mat);
     crown.position.set(x, y, z);
     crown.castShadow = true;
     tree.add(crown);
   });
+
+  // Hanging fantasy lantern on blossom trees
+  if (blossom) {
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.45, 5), trunkMat);
+    cord.position.set(0.95, 2.15, 0.35);
+    const lantern = new THREE.Mesh(
+      new THREE.SphereGeometry(0.1, 10, 10),
+      new THREE.MeshStandardMaterial({
+        color: '#FFF4CE',
+        emissive: '#FFD088',
+        emissiveIntensity: 0.9,
+      })
+    );
+    lantern.position.set(0.95, 1.9, 0.35);
+    tree.add(cord, lantern);
+  }
   return tree;
 }
 
