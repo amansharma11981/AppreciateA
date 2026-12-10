@@ -1,0 +1,28 @@
+{
+  "name": "a-little-piece-of-sky-for-amisha",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Little Piece of Sky — For Amisha: an interactive digital world of blue skies, sunsets, realistic 3D flowers, ice cream, and moonlight.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sakura-rain": "^0.1.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  }
+}

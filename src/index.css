@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --sky-blue: #A9D8F5;
+  --cloud-white: #F8FCFF;
+  --sunset-peach: #FFB99E;
+  --soft-lavender: #C9B9E8;
+  --midnight-blue: #172747;
+  --moonlight: #E9EAFB;
+  --sage-green: #91AD88;
+  --floral-pink: #ECAFC3;
+  --warm-cream: #FFF5E9;
+
+  --ink-dark: #1E2B42;
+  --ink-muted: #4D5E78;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cloud-white);
+  color: var(--ink-dark);
+  overflow-x: clip;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-handwritten {
+  font-family: var(--font-hand);
+}
+
+/* Subtle cream stationery texture for the personal letter */
+.paper-stationery {
+  background-color: #FFF9F0;
+  background-image:
+    radial-gradient(rgba(199, 146, 122, 0.06) 1px, transparent 0),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(201, 185, 232, 0.18) 36px
+    );
+  background-size: 18px 18px, 100% 36px;
+}
+
+/* Frosted glass card tokens */
+.glass-sky {
+  background: rgba(248, 252, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 20px 50px -18px rgba(23, 39, 71, 0.14);
+}
+
+.glass-night {
+  background: rgba(23, 39, 71, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(233, 234, 251, 0.2);
+  box-shadow: 0 24px 60px -18px rgba(6, 12, 28, 0.55);
+}
+
+/* Envelope 3D perspective helpers */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
