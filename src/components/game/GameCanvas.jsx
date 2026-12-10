@@ -426,7 +426,7 @@ export default function GameCanvas({
     const clock = new THREE.Clock();
     let rafId = 0;
     let saveAccumulator = 0;
-    let bridgeDone = (saveRef.current.objectives.cross_bridge || 0) >= 1;
+    let bridgeTriggered = false;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
@@ -467,14 +467,19 @@ export default function GameCanvas({
           world.setAtmosphere(atmosMap[nextArea] || 'day');
         }
 
-        // Mission 04 bridge crossing check
+        // Wooden bridge crossing check (works across the bridge span regardless of direction)
+        const alreadyCrossed = (saveRef.current.objectives.cross_bridge || 0) >= 1;
+        if (!alreadyCrossed) {
+          bridgeTriggered = false;
+        }
         if (
-          !bridgeDone &&
-          saveRef.current.currentMissionId === 'mission_04' &&
-          playerCtrl.mesh.position.x < -28.5 &&
-          Math.abs(playerCtrl.mesh.position.z - 4) < 2.2
+          !alreadyCrossed &&
+          !bridgeTriggered &&
+          playerCtrl.mesh.position.x <= -23.5 &&
+          playerCtrl.mesh.position.x >= -32.0 &&
+          Math.abs(playerCtrl.mesh.position.z - 4) <= 2.1
         ) {
-          bridgeDone = true;
+          bridgeTriggered = true;
           callbacksRef.current.onTriggerObjective('cross_bridge', 1, 'cross_bridge_done');
         }
 
