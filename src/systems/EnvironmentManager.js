@@ -11,7 +11,7 @@ export const ATMOSPHERE_PRESETS = {
     sunDir: [0.35, 0.58, -0.73],
     sunHaloStrength: 0.45,
     fogColor: '#DCEFF9',
-    fogDensity: 0.0095,
+    fogDensity: 0.0062,
     sunColor: '#FFF6E3',
     sunIntensity: 1.55,
     sunPos: [18, 26, -24],
@@ -21,7 +21,8 @@ export const ATMOSPHERE_PRESETS = {
     cloudTint: '#FFFFFF',
     cloudOpacity: 0.72,
     waterColor: '#5B9FC7',
-    moonOpacity: 0.14,
+    moonOpacity: 0.24,
+    moonSkyTint: '#9FD4F7',
     starOpacity: 0.0,
     fireflyOpacity: 0.12,
   },
@@ -33,7 +34,7 @@ export const ATMOSPHERE_PRESETS = {
     sunDir: [0.42, 0.5, -0.75],
     sunHaloStrength: 0.5,
     fogColor: '#F2ECE7',
-    fogDensity: 0.0095,
+    fogDensity: 0.0062,
     sunColor: '#FFF1DB',
     sunIntensity: 1.5,
     sunPos: [20, 22, -16],
@@ -43,7 +44,8 @@ export const ATMOSPHERE_PRESETS = {
     cloudTint: '#FFF8F3',
     cloudOpacity: 0.74,
     waterColor: '#69A8CA',
-    moonOpacity: 0.15,
+    moonOpacity: 0.22,
+    moonSkyTint: '#B8DFF8',
     starOpacity: 0.0,
     fireflyOpacity: 0.18,
   },
@@ -55,7 +57,7 @@ export const ATMOSPHERE_PRESETS = {
     sunDir: [0.0, 0.11, -0.99],
     sunHaloStrength: 1.15,
     fogColor: '#E8A89A',
-    fogDensity: 0.0115,
+    fogDensity: 0.0072,
     sunColor: '#FFAC7A',
     sunIntensity: 1.65,
     sunPos: [0, 5.5, -48],
@@ -65,29 +67,31 @@ export const ATMOSPHERE_PRESETS = {
     cloudTint: '#FFD2B8',
     cloudOpacity: 0.82,
     waterColor: '#B87B8C',
-    moonOpacity: 0.45,
+    moonOpacity: 0.55,
+    moonSkyTint: '#8C6E9B',
     starOpacity: 0.35,
     fireflyOpacity: 0.65,
   },
   night: {
     skyTop: '#070F22',
     skyMid: '#132245',
-    skyHorizon: '#283F6E',
+    skyHorizon: '#2D487D',
     sunGlowColor: '#6478B8',
     sunDir: [-0.45, 0.34, -0.82],
     sunHaloStrength: 0.15,
-    fogColor: '#132242',
-    fogDensity: 0.0125,
-    sunColor: '#BFCBF9',
-    sunIntensity: 0.85,
+    fogColor: '#1E325C',
+    fogDensity: 0.0068,
+    sunColor: '#C9D6FF',
+    sunIntensity: 0.92,
     sunPos: [-22, 20, -24],
-    hemiSky: '#586BA8',
-    hemiGround: '#182438',
-    hemiIntensity: 0.78,
-    cloudTint: '#485D8B',
-    cloudOpacity: 0.48,
+    hemiSky: '#687EC2',
+    hemiGround: '#1D2C45',
+    hemiIntensity: 0.84,
+    cloudTint: '#4D6496',
+    cloudOpacity: 0.52,
     waterColor: '#1C3159',
     moonOpacity: 1.0,
+    moonSkyTint: '#16284F',
     starOpacity: 0.98,
     fireflyOpacity: 1.0,
   },
@@ -98,8 +102,8 @@ export const ATMOSPHERE_PRESETS = {
     sunGlowColor: '#FFE0EC',
     sunDir: [0.22, 0.28, 0.93],
     sunHaloStrength: 0.68,
-    fogColor: '#6E5B8E',
-    fogDensity: 0.011,
+    fogColor: '#766196',
+    fogDensity: 0.0068,
     sunColor: '#FFE6EE',
     sunIntensity: 1.2,
     sunPos: [8, 16, 26],
@@ -109,7 +113,8 @@ export const ATMOSPHERE_PRESETS = {
     cloudTint: '#F2D3E6',
     cloudOpacity: 0.7,
     waterColor: '#686CA8',
-    moonOpacity: 0.78,
+    moonOpacity: 0.85,
+    moonSkyTint: '#624B85',
     starOpacity: 0.75,
     fireflyOpacity: 0.95,
   },
@@ -282,35 +287,78 @@ export class EnvironmentManager {
     }
     scene.add(this.sunLight);
 
-    // Realistic 3D Cratered Moon Sphere with Directional Crescent Phase
+    // Realistic 3D Cratered Moon Sphere with Custom Celestial Shader (immune to scene fog & never black-hole dark)
     const moonGroup = new THREE.Group();
-    moonGroup.position.set(-24, 21, -44);
+    moonGroup.position.set(-24, 21, -46);
 
     const { map: moonMap, bumpMap: moonBump } = createRealisticMoonTextures();
-    this.moonMat = new THREE.MeshStandardMaterial({
-      map: moonMap,
-      bumpMap: moonBump,
-      bumpScale: 0.18,
-      roughness: 0.88,
-      metalness: 0.02,
-      emissive: new THREE.Color('#2B3B6B'),
-      emissiveIntensity: 0.35,
+    this.moonUniforms = {
+      uMap: { value: moonMap },
+      uBump: { value: moonBump },
+      uOpacity: { value: preset.moonOpacity },
+      uSkyTint: { value: new THREE.Color(preset.moonSkyTint) },
+      uLightDir: { value: new THREE.Vector3(0.72, 0.35, 0.58).normalize() },
+    };
+
+    this.moonMat = new THREE.ShaderMaterial({
+      uniforms: this.moonUniforms,
       transparent: true,
-      opacity: preset.moonOpacity,
+      depthWrite: false,
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vNormalWorld;
+        varying vec3 vViewDir;
+        void main() {
+          vUv = uv;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vNormalWorld = normalize(mat3(modelMatrix) * normal);
+          vViewDir = normalize(cameraPosition - wp.xyz);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uMap;
+        uniform sampler2D uBump;
+        uniform float uOpacity;
+        uniform vec3 uSkyTint;
+        uniform vec3 uLightDir;
+        varying vec2 vUv;
+        varying vec3 vNormalWorld;
+        varying vec3 vViewDir;
+
+        void main() {
+          vec3 texCol = texture2D(uMap, vUv).rgb;
+          float craterBump = texture2D(uBump, vUv).r;
+
+          // Subtle crater relief shading
+          vec3 n = normalize(vNormalWorld);
+          float ndotl = dot(n, normalize(uLightDir));
+          float lit = smoothstep(-0.18, 0.55, ndotl);
+          float relief = 0.85 + (craterBump - 0.5) * 0.45;
+
+          // Earthshine on unlit crescent limb + translucent sky blend so dark side never looks like a black hole
+          vec3 litMoon = texCol * relief * vec3(1.02, 1.01, 1.06);
+          vec3 earthshine = mix(uSkyTint * 1.15, texCol * 0.42 + uSkyTint * 0.65, 0.45);
+          vec3 finalCol = mix(earthshine, litMoon, lit);
+
+          // Soft atmospheric rim glow on lit edge
+          float fresnel = pow(1.0 - max(dot(n, normalize(vViewDir)), 0.0), 3.0);
+          finalCol += vec3(0.85, 0.88, 1.0) * fresnel * 0.28 * lit;
+
+          float alpha = mix(uOpacity * 0.45, uOpacity, lit);
+          gl_FragColor = vec4(finalCol, clamp(alpha, 0.0, 1.0));
+        }
+      `,
     });
-    this.moonSphere = new THREE.Mesh(new THREE.SphereGeometry(3.2, 42, 32), this.moonMat);
-    this.moonSphere.rotation.y = 0.55;
 
-    // Dedicated phase light hitting the moon from the right-above to carve a crisp natural crescent
-    const moonPhaseLight = new THREE.DirectionalLight('#FFFDF9', 2.4);
-    moonPhaseLight.position.set(18, 10, 12);
-    moonGroup.add(moonPhaseLight);
+    this.moonSphere = new THREE.Mesh(new THREE.SphereGeometry(3.3, 44, 34), this.moonMat);
+    this.moonSphere.rotation.y = 0.45;
 
-    const moonHaloTex = createSoftGlowTexture('rgba(233, 234, 251, 0.85)', 'rgba(180, 192, 245, 0)');
+    const moonHaloTex = createSoftGlowTexture('rgba(233, 234, 251, 0.65)', 'rgba(180, 192, 245, 0)');
     this.moonHalo = new THREE.Sprite(
-      new THREE.SpriteMaterial({ map: moonHaloTex, transparent: true, opacity: preset.moonOpacity * 0.78, depthWrite: false })
+      new THREE.SpriteMaterial({ map: moonHaloTex, transparent: true, opacity: preset.moonOpacity * 0.7, depthWrite: false })
     );
-    this.moonHalo.scale.set(16, 16, 1);
+    this.moonHalo.scale.set(14.5, 14.5, 1);
     moonGroup.add(this.moonHalo, this.moonSphere);
     scene.add(moonGroup);
 
@@ -404,8 +452,10 @@ export class EnvironmentManager {
       gsap.to(c.material, { opacity: target.cloudOpacity, duration });
     });
 
-    gsap.to(this.moonMat, { opacity: target.moonOpacity, duration });
-    gsap.to(this.moonHalo.material, { opacity: target.moonOpacity * 0.82, duration });
+    const moonSkyC = new THREE.Color(target.moonSkyTint);
+    gsap.to(this.moonUniforms.uOpacity, { value: target.moonOpacity, duration });
+    gsap.to(this.moonUniforms.uSkyTint.value, { r: moonSkyC.r, g: moonSkyC.g, b: moonSkyC.b, duration });
+    gsap.to(this.moonHalo.material, { opacity: target.moonOpacity * 0.7, duration });
     gsap.to(this.starMat, { opacity: target.starOpacity, duration });
 
     waterUniformsList.forEach((wu) => {

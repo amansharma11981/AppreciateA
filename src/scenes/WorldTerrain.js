@@ -154,15 +154,37 @@ export function createWorldTerrainAndPaths(scene, quality = 'medium') {
   });
   scene.add(stoneInst);
 
-  // Distant Mountain Ring around the world for cinematic depth
-  const mountainMat = new THREE.MeshStandardMaterial({ color: '#A5B8CB', roughness: 0.96, flatShading: true });
-  for (let i = 0; i < 16; i++) {
-    const angle = (i / 16) * Math.PI * 2;
-    const dist = 56 + (i % 3) * 4;
-    const h = 11 + (i % 4) * 3.5;
-    const peak = new THREE.Mesh(new THREE.ConeGeometry(10 + (i % 3) * 2.5, h, 7), mountainMat);
-    peak.position.set(Math.cos(angle) * dist, h * 0.36 - 1.5, Math.sin(angle) * dist);
-    peak.rotation.y = angle;
+  // Seamless outer ground horizon plane extending to meet the sky dome
+  const horizonGround = new THREE.Mesh(
+    new THREE.RingGeometry(45, 92, 48),
+    new THREE.MeshStandardMaterial({ color: '#7D9E75', roughness: 0.98 })
+  );
+  horizonGround.rotation.x = -Math.PI / 2;
+  horizonGround.position.y = -0.35;
+  scene.add(horizonGround);
+
+  // Continuous 360° Distant Mountain Range framing the horizon for Sunset & Moonlight
+  const mountainMatFar = new THREE.MeshStandardMaterial({
+    color: '#7388A4',
+    roughness: 0.96,
+    flatShading: true,
+  });
+  const mountainMatMid = new THREE.MeshStandardMaterial({
+    color: '#5F7491',
+    roughness: 0.95,
+    flatShading: true,
+  });
+
+  for (let i = 0; i < 26; i++) {
+    const angle = (i / 26) * Math.PI * 2;
+    const dist = 62 + (i % 3) * 5;
+    const h = 15 + (i % 5) * 3.8;
+    const peak = new THREE.Mesh(
+      new THREE.ConeGeometry(13 + (i % 3) * 3.2, h, 7),
+      i % 2 === 0 ? mountainMatFar : mountainMatMid
+    );
+    peak.position.set(Math.cos(angle) * dist, h * 0.34 - 1.4, Math.sin(angle) * dist);
+    peak.rotation.y = angle * 1.3;
     scene.add(peak);
   }
 }
